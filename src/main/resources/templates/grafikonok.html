@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="hu"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grafikonok - Szélerőművek</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/custom.css}">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<div th:replace="~{menu :: menu}"></div>
+
+<main class="container py-5 flex-grow-1">
+
+    <!-- Oldal fejléc -->
+    <div class="text-center mb-5">
+
+        <i class="bi bi-bar-chart feature-icon"></i>
+
+        <h1 class="fw-bold mt-3">
+            Szélerőművek statisztikái
+        </h1>
+
+        <p class="lead text-muted">
+            A magyarországi szélerőművek adatainak
+            vizuális bemutatása.
+        </p>
+
+    </div>
+
+    <!-- Tájékoztatás -->
+    <div class="alert alert-success mb-4">
+
+        <i class="bi bi-info-circle me-2"></i>
+
+        A grafikonok az adatbázisban tárolt
+        aktuális adatok alapján készülnek.
+
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Megyénkénti oszlopdiagram -->
+        <div class="col-12">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-dark text-white py-3">
+
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-bar-chart me-2"></i>
+                        Szélerőművek száma megyénként
+                    </h2>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted">
+                        A szélerőművek darabszámának
+                        megoszlása az egyes megyék között.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="megyeChart"
+                                role="img"
+                                aria-label="Szélerőművek száma megyénként">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Régiónkénti gyűrűdiagram -->
+        <div class="col-12 col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-dark text-white py-3">
+
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-pie-chart me-2"></i>
+                        Szélerőművek régiónként
+                    </h2>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted">
+                        A szélerőművek regionális megoszlása.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="regioChart"
+                                role="img"
+                                aria-label="Szélerőművek megoszlása régiónként">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Évenkénti vonaldiagram -->
+        <div class="col-12 col-lg-6">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-header bg-dark text-white py-3">
+
+                    <h2 class="h5 mb-0">
+                        <i class="bi bi-graph-up me-2"></i>
+                        Szélerőművek telepítése évenként
+                    </h2>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <p class="text-muted">
+                        A nyilvántartott szélerőművek
+                        darabszáma a telepítés éve szerint.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="evChart"
+                                role="img"
+                                aria-label="Szélerőművek telepítése évenként">
+                        </canvas>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Navigációs gombok -->
+    <div class="mt-4 d-flex flex-wrap gap-2">
+
+        <a th:href="@{/adatbazis}"
+           class="btn btn-success">
+
+            <i class="bi bi-table me-2"></i>
+            Adatbázis megtekintése
+
+        </a>
+
+        <a th:href="@{/}"
+           class="btn btn-outline-secondary">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Vissza a főoldalra
+
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="bg-dark text-white text-center py-4">
+
+    <div class="container">
+
+        <p class="mb-1">&copy; 2026 Szélerőművek</p>
+
+        <p class="small text-white-50 mb-0">
+            Java alkalmazások - Gyakorlati beadandó
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/scripts.js}"></script>
+
+<!-- Chart.js könyvtár -->
+<script th:src="@{/js/chart.umd.js}"></script>
+
+<!-- Adatbázisból érkező statisztikák -->
+<script th:inline="javascript">
+
+    const megyeStatisztika = /*[[${megyeStatisztika}]]*/ [];
+
+    const regioStatisztika = /*[[${regioStatisztika}]]*/ [];
+
+    const evStatisztika = /*[[${evStatisztika}]]*/ [];
+
+</script>
+<script th:src="@{/js/grafikonok.js}"></script>
+</body>
+</html>
