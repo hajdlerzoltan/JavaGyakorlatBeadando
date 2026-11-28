@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="hu"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title th:text="${editMode}
+            ? 'Toronyrekord szerkesztése - Szélerőművek'
+            : 'Új toronyrekord - Szélerőművek'">
+    Toronyrekord - Szélerőművek
+  </title>
+
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+  <link rel="stylesheet" th:href="@{/css/custom.css}">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<div th:replace="~{menu :: menu}"></div>
+
+<main class="container py-5 flex-grow-1">
+
+  <div class="row justify-content-center">
+
+    <div class="col-12 col-md-10 col-lg-7">
+
+      <!-- Dinamikus oldalfejléc -->
+      <h1 class="fw-bold mb-3"
+          th:text="${editMode}
+                    ? 'Toronyrekord szerkesztése'
+                    : 'Új toronyrekord felvétele'">
+      </h1>
+
+      <p class="lead text-muted mb-4"
+         th:text="${editMode}
+                    ? 'Módosítsd a kiválasztott rekord adatait!'
+                    : 'Add meg az új toronyrekord adatait!'">
+      </p>
+
+      <!-- Rekordazonosító szerkesztéskor -->
+      <div th:if="${editMode}"
+           class="alert alert-info">
+
+        <i class="bi bi-info-circle me-2"></i>
+
+        Szerkesztett rekord azonosítója:
+
+        <strong th:text="${toronyId}"></strong>
+
+      </div>
+
+      <!-- Validációs hiba -->
+      <div th:if="${error}"
+           class="alert alert-danger"
+           role="alert">
+
+        <i class="bi bi-exclamation-circle me-2"></i>
+
+        <span th:text="${error}"></span>
+
+      </div>
+
+      <!-- Közös űrlap -->
+      <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white py-3">
+
+          <h2 class="h5 mb-0">
+
+            <i class="bi bi-pencil-square me-2"></i>
+            Toronyrekord adatai
+
+          </h2>
+
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+
+          <form th:action="${editMode}
+                              ? @{/admin/crud/szerkesztes/{id}(id=${toronyId})}
+                              : @{/admin/crud/uj}"
+                th:object="${toronyForm}"
+                method="post">
+
+            <!-- Helyszín -->
+            <div class="mb-4">
+
+              <label for="helyszinId"
+                     class="form-label fw-semibold">
+
+                <i class="bi bi-geo-alt me-1"></i>
+                Helyszín
+
+              </label>
+
+              <select class="form-select"
+                      id="helyszinId"
+                      th:field="*{helyszinId}"
+                      th:errorclass="is-invalid"
+                      required>
+
+                <option value="">
+                  Válassz helyszínt!
+                </option>
+
+                <option th:each="helyszin : ${helyszinek}"
+                        th:value="${helyszin.id}"
+                        th:text="|${helyszin.nev} (${helyszin.megye.nev})|">
+                </option>
+
+              </select>
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('helyszinId')}">
+                Érvényes helyszínt kell választani!
+              </div>
+
+              <div class="form-text">
+                Válassz az adatbázisban szereplő helyszínek közül!
+              </div>
+
+            </div>
+
+            <!-- Darabszám -->
+            <div class="mb-4">
+
+              <label for="darab"
+                     class="form-label fw-semibold">
+
+                <i class="bi bi-wind me-1"></i>
+                Szélerőművek darabszáma
+
+              </label>
+
+              <div class="input-group has-validation">
+
+                <input type="number"
+                       class="form-control"
+                       id="darab"
+                       th:field="*{darab}"
+                       th:errorclass="is-invalid"
+                       min="1"
+                       step="1"
+                       required>
+
+                <span class="input-group-text">
+                                    db
+                                </span>
+
+                <div class="invalid-feedback"
+                     th:if="${#fields.hasErrors('darab')}">
+                  Adj meg egy érvényes egész számot!
+                </div>
+
+              </div>
+
+              <div class="form-text">
+                Pozitív egész szám megadása kötelező.
+              </div>
+
+            </div>
+
+            <!-- Teljesítmény -->
+            <div class="mb-4">
+
+              <label for="teljesitmeny"
+                     class="form-label fw-semibold">
+
+                <i class="bi bi-lightning-charge me-1"></i>
+                Teljesítmény
+
+              </label>
+
+              <input type="number"
+                     class="form-control"
+                     id="teljesitmeny"
+                     th:field="*{teljesitmeny}"
+                     th:errorclass="is-invalid"
+                     min="1"
+                     step="1"
+                     required>
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('teljesitmeny')}">
+                Adj meg egy érvényes egész számot!
+              </div>
+
+              <div class="form-text">
+                Pozitív egész szám megadása kötelező.
+              </div>
+
+            </div>
+
+            <!-- Kezdőév -->
+            <div class="mb-4">
+
+              <label for="kezdev"
+                     class="form-label fw-semibold">
+
+                <i class="bi bi-calendar-event me-1"></i>
+                Kezdőév
+
+              </label>
+
+              <input type="number"
+                     class="form-control"
+                     id="kezdev"
+                     th:field="*{kezdev}"
+                     th:errorclass="is-invalid"
+                     min="1900"
+                     th:max="${currentYear}"
+                     step="1"
+                     required>
+
+              <div class="invalid-feedback"
+                   th:if="${#fields.hasErrors('kezdev')}">
+                Adj meg egy érvényes évszámot!
+              </div>
+
+              <div class="form-text"
+                   th:text="|1900 és ${currentYear} közötti évszám adható meg.|">
+              </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Műveleti gombok -->
+            <div class="d-grid d-sm-flex gap-2">
+
+              <button type="submit"
+                      class="btn btn-success">
+
+                <i class="bi bi-save me-2"></i>
+
+                <span th:text="${editMode}
+                                        ? 'Módosítások mentése'
+                                        : 'Rekord létrehozása'">
+                                </span>
+
+              </button>
+
+              <a th:href="@{/admin/crud}"
+                 class="btn btn-outline-secondary">
+
+                <i class="bi bi-x-circle me-2"></i>
+                Mégse
+
+              </a>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="bg-dark text-white text-center py-4">
+
+  <div class="container">
+
+    <p class="mb-1">&copy; 2026 Szélerőművek</p>
+
+    <p class="small text-white-50 mb-0">
+      Java alkalmazások - Gyakorlati beadandó
+    </p>
+
+  </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script th:src="@{/js/scripts.js}"></script>
+
+</body>
+</html>

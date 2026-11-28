@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import org.example.demo.service.MessageService;
+import org.example.demo.service.SzeleromuService;
 
 import java.security.Principal;
 import java.time.format.DateTimeFormatter;
@@ -18,11 +19,15 @@ public class Controller1 {
 
     private final UserRepository userRepository;
     private final MessageService messageService;
+    private final SzeleromuService szeleromuService;
 
     public Controller1(UserRepository userRepository,
-                       MessageService messageService) {
+                       MessageService messageService,
+                       SzeleromuService szeleromuService) {
+
         this.userRepository = userRepository;
         this.messageService = messageService;
+        this.szeleromuService = szeleromuService;
     }
 
     @GetMapping("/")
@@ -70,6 +75,9 @@ public class Controller1 {
 
         model.addAttribute("messageCount",
                 messageService.getMessageCount());
+
+        model.addAttribute("toronyCount",
+                szeleromuService.getToronyCount());
 
         return "admin";
     }
