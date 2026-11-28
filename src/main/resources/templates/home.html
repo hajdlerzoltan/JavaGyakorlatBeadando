@@ -1,15 +1,38 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="hu"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
-    <title>Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Szélerőművek</title>
+
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
-    <div th:replace="~{menu :: menu}"></div>
-    <hr>
-    <h1>Home page</h1>
-    <div sec:authorize="isAuthenticated()">
-        <p>Logged in user:<strong sec:authentication="name"></strong></p>
+
+<div th:replace="~{menu :: menu}"></div>
+
+<main class="container py-5">
+
+    <h1 class="display-5 fw-bold">Szélerőművek</h1>
+
+    <p class="lead">
+        Magyarországi szélerőművek adatbázisa.
+    </p>
+
+    <div sec:authorize="isAuthenticated()"
+         class="alert alert-success">
+        Bejelentkezett felhasználó:
+        <strong sec:authentication="name"></strong>
     </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/scripts.js}"></script>
+
 </body>
 </html>
