@@ -77,7 +77,6 @@ public class WebSecurityConfig {
                 .authenticationProvider(authenticationProvider())
 
                 .authorizeHttpRequests(auth -> auth
-
                         .requestMatchers(
                                 "/",
                                 "/register",
@@ -85,10 +84,13 @@ public class WebSecurityConfig {
                                 "/css/**",
                                 "/js/**",
                                 "/assets/**",
-                                "/kapcsolat"
+                                "/kapcsolat",
+                                "/adatbazis",
+                                "/grafikonok",
+                                "/rest"
                         ).permitAll()
 
-                        .requestMatchers("/user")
+                        .requestMatchers("/user", "/uzenetek")
                         .hasAnyRole("USER", "ADMIN")
 
                         .requestMatchers("/admin", "/admin/**")
@@ -100,8 +102,7 @@ public class WebSecurityConfig {
                         .requestMatchers("/api/**")
                         .hasRole("ADMIN")
 
-                        .anyRequest()
-                        .authenticated()
+                        .anyRequest().authenticated()
                 )
 
                 .formLogin(form -> form

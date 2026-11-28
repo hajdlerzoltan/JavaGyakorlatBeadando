@@ -1,4 +1,3 @@
-
 package org.example.demo.controller;
 
 import org.example.demo.entity.Message;
@@ -18,7 +17,7 @@ public class MessageController {
         this.messageService = messageService;
     }
 
-    @GetMapping("/admin/uzenetek")
+    @GetMapping("/uzenetek")
     public String messagesPage(Model model) {
 
         List<Message> messages = messageService.getAllMessages();
