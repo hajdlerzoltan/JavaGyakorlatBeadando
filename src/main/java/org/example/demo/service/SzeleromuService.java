@@ -2,6 +2,7 @@
 package org.example.demo.service;
 
 import org.example.demo.dto.ToronyForm;
+import org.example.demo.dto.ToronyResponseDto;
 import org.example.demo.entity.Helyszin;
 import org.example.demo.entity.Torony;
 import org.example.demo.repository.HelyszinRepository;
@@ -55,7 +56,7 @@ public class SzeleromuService {
         return toronyRepository.count();
     }
 
-    // Összes helyszín lekérése név szerint rendezve
+    // Összes helyszín lekérése
     public List<Helyszin> getAllHelyszinek() {
 
         return helyszinRepository.findAll(
@@ -86,9 +87,28 @@ public class SzeleromuService {
         );
     }
 
+    // REST API - Összes rekord lekérése DTO formátumban
+    @Transactional(readOnly = true)
+    public List<ToronyResponseDto> getAllToronyDtos() {
+
+        return getAllTornyok()
+                .stream()
+                .map(this::convertToDto)
+                .toList();
+    }
+
+    // REST API - Egy rekord lekérése DTO formátumban
+    @Transactional(readOnly = true)
+    public ToronyResponseDto getToronyDtoById(Integer id) {
+
+        Torony torony = getToronyById(id);
+
+        return convertToDto(torony);
+    }
+
     // CREATE - Új rekord létrehozása
     @Transactional
-    public void createTorony(ToronyForm form) {
+    public ToronyResponseDto createTorony(ToronyForm form) {
 
         validateToronyForm(form);
 
@@ -103,12 +123,15 @@ public class SzeleromuService {
         torony.setTeljesitmeny(form.getTeljesitmeny());
         torony.setKezdev(form.getKezdev());
 
-        toronyRepository.save(torony);
+        Torony savedTorony = toronyRepository.save(torony);
+
+        return convertToDto(savedTorony);
     }
 
     // UPDATE - Meglévő rekord módosítása
     @Transactional
-    public void updateTorony(Integer id, ToronyForm form) {
+    public ToronyResponseDto updateTorony(
+            Integer id, ToronyForm form) {
 
         validateToronyForm(form);
 
@@ -123,7 +146,9 @@ public class SzeleromuService {
         torony.setTeljesitmeny(form.getTeljesitmeny());
         torony.setKezdev(form.getKezdev());
 
-        toronyRepository.save(torony);
+        Torony savedTorony = toronyRepository.save(torony);
+
+        return convertToDto(savedTorony);
     }
 
     // DELETE - Rekord törlése
@@ -133,6 +158,21 @@ public class SzeleromuService {
         Torony torony = getToronyById(id);
 
         toronyRepository.delete(torony);
+    }
+
+    // Entity átalakítása REST válasz DTO-vá
+    private ToronyResponseDto convertToDto(Torony torony) {
+
+        return new ToronyResponseDto(
+                torony.getId(),
+                torony.getHelyszin().getId(),
+                torony.getHelyszin().getNev(),
+                torony.getHelyszin().getMegye().getNev(),
+                torony.getHelyszin().getMegye().getRegio(),
+                torony.getDarab(),
+                torony.getTeljesitmeny(),
+                torony.getKezdev()
+        );
     }
 
     // Helyszín lekérése azonosító alapján
