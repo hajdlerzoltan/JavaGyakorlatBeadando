@@ -8,6 +8,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import org.example.demo.service.MessageService;
 
 import java.security.Principal;
 import java.time.format.DateTimeFormatter;
@@ -16,9 +17,12 @@ import java.time.format.DateTimeFormatter;
 public class Controller1 {
 
     private final UserRepository userRepository;
+    private final MessageService messageService;
 
-    public Controller1(UserRepository userRepository) {
+    public Controller1(UserRepository userRepository,
+                       MessageService messageService) {
         this.userRepository = userRepository;
+        this.messageService = messageService;
     }
 
     @GetMapping("/")
@@ -62,7 +66,11 @@ public class Controller1 {
     }
 
     @GetMapping("/admin")
-    public String adminPage() {
+    public String adminPage(Model model) {
+
+        model.addAttribute("messageCount",
+                messageService.getMessageCount());
+
         return "admin";
     }
 }
